@@ -2,9 +2,12 @@
 local set = vim.opt
 
 --line nums
-set.relativenumber = true
 set.number = true
+set.relativenumber = true
 
+-- cursor
+set.guicursor =
+"n-v-c:block-Cursor/lCursor,i-ci-ve:ver25-Cursor/lCursor,r-cr:hor20-Cursor/lCursor,o:hor50-Cursor/lCursor,a:blinkwait100-blinkon100-blinkoff100"
 
 -- indentation and tabs
 set.tabstop = 4
