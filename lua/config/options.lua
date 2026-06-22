@@ -1,3 +1,21 @@
+-- Ensure nvm-managed node/npm is in PATH for Mason and LSP servers
+local nvm_bin = vim.env.NVM_BIN
+if not nvm_bin then
+    local nvm_dir = vim.env.NVM_DIR or (vim.env.HOME .. "/.nvm")
+    local versions_dir = nvm_dir .. "/versions/node"
+    local handle = io.popen("ls -1 " .. versions_dir .. " 2>/dev/null | tail -1")
+    if handle then
+        local version = handle:read("*l")
+        handle:close()
+        if version and version ~= "" then
+            nvm_bin = versions_dir .. "/" .. version .. "/bin"
+        end
+    end
+end
+if nvm_bin and not vim.env.PATH:find(nvm_bin, 1, true) then
+    vim.env.PATH = nvm_bin .. ":" .. vim.env.PATH
+end
+
 -- OPTIONS
 local set = vim.opt
 
